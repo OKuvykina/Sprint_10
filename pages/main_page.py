@@ -6,7 +6,16 @@ from locators.main_page_locators import MainLocators
 # класс главной страницы
 class MainPage(BasePage):
 
-    @allure.step('ввод двух разных предустановленных адресов в поля "Откуда" и "Куда"')
+    @allure.step('ввод двух разных предустановленных адресов в поля "Откуда" и "Куда",'
+                 'возвращает точку А и точку В')
+    def drawing_a_route_point_A_point_B(self):
+        self.add_text_to_element(MainLocators.FROM, 'Хамовнический вал, 34')
+        self.add_text_to_element(MainLocators.TO, 'Зубовский бульвар, 37')
+        TEXT = f'точка А: {self.get_text_from_element(MainLocators.POINT_A)}, точка В: {self.get_text_from_element(MainLocators.POINT_B)}'
+        return TEXT
+
+    @allure.step('ввод двух разных предустановленных адресов в поля "Откуда" и "Куда",'
+                 'возвращает цену и время')
     def drawing_a_route_different_addresses(self):
         self.add_text_to_element(MainLocators.FROM, 'Хамовнический вал, 34')
         self.add_text_to_element(MainLocators.TO, 'Зубовский бульвар, 37')

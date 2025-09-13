@@ -4,12 +4,12 @@ from locators.main_page_locators import MainLocators
 
 class TestMainPage:
 
-    # @allure.title('Тест на отрисовку маршрута')
-    # @allure.description('При вводе двух разных предустановленных адресов в поля "Откуда" и "Куда"'
-    #              ' на карте отображаются две точки начала и конца маршрута')
-    # def test_two_point(self, main_page, login):
-    #     main_page.drawing_a_route_different_addresses()
-    #     assert
+    @allure.title('Тест на отрисовку маршрута')
+    @allure.description('При вводе двух разных предустановленных адресов в поля "Откуда" и "Куда"'
+                 ' на карте отображаются две точки начала и конца маршрута')
+    def test_two_point(self, main_page):
+        route = main_page.drawing_a_route_point_A_point_B()
+        assert route == 'точка А: Зубовский бульвар, 37, точка В: улица Хамовнический Вал, 34'
 
     @allure.title('Тест Отрисовка блока с выбором маршрута')
     @allure.description('При вводе двух разных предустановленных адресов в поля "Откуда" '
