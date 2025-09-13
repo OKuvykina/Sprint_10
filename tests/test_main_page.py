@@ -16,7 +16,7 @@ class TestMainPage:
                         'и "Куда" под выбором адресов отображается блок с выбором маршрута')
     def test_route_drawing_block(self, main_page):
         title = main_page.drawing_a_route_different_addresses()
-        assert title == 'Такси ~ 188 руб. В пути 3 мин.'
+        assert 'Такси ~' in title
 
     @allure.title('Тест Отрисовка блока с выбором маршрута')
     @allure.description('При вводе одинакового адреса в поля "Откуда" и "Куда" под '

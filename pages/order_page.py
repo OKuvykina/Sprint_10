@@ -1,5 +1,4 @@
 import allure
-import pytest
 from pages.base_page import BasePage
 from locators.main_page_locators import MainLocators
 from locators.order_page_locators import OrderLocators
@@ -38,7 +37,6 @@ class OrderPage(BasePage):
         self.click_to_element(OrderLocators.DETAILS)
         return self.get_text_from_element(OrderLocators.PRICE_TRAVEL_AFTER)
 
-    @pytest.mark.xfail(reason="Не работает кнопка Отменить")
     @allure.step('Нажать Отменить')
     def close_order(self):
         self.click_to_element(OrderLocators.CANCEL)
